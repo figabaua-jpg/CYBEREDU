@@ -1,0 +1,21 @@
+
+rules_version = '2';
+
+service cloud.firestore {
+    match /databases/{database}/documents {
+
+        // Доступ только владельцу аккаунта
+        match /users/{userId} {
+
+            allow get, create, update: if
+                request.auth != null
+                && request.auth.uid == userId
+                && request.auth.token.email_verified == true;
+        }
+
+        // Запрет доступа ко всем остальным документам
+        match /{document=**} {
+            allow read, write: if false;
+        }
+    }
+}
