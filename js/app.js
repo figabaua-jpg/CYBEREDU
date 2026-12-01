@@ -355,11 +355,26 @@ async function initProfile(language) {
                     calculateStats
                 } = await import('./progress.js');
 
-                const data = await loadProgress(user);
+                
+// Подключение системы достижений
 
-                if (current !== version) return;
+const { renderAchievements } =
+    await import('./achievements.js');
 
-                const stats = calculateStats(data);
+// Загрузка прогресса пользователя
+
+const data = await loadProgress(user);
+
+if (current !== version) return;
+
+const stats = calculateStats(data);
+
+// Отображение достижений
+
+grid.after(
+    renderAchievements(data, stats, tr)
+);
+
 
 
                 // Вывод статистики
