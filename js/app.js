@@ -532,7 +532,23 @@ async function initApp() {
 
     // Подключение русского и казахского языков
 
-    language.initHomeLanguage(courses);
+    
+language.initHomeLanguage(courses);
+
+// Подключение Cyber AI
+
+try {
+
+    const { initAssistant } =
+        await import('./assistant.js');
+
+    initAssistant(language);
+
+} catch (error) {
+
+    console.error('Cyber AI:', error);
+}
+
 
     // Запуск личного кабинета
 
