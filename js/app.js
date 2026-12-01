@@ -289,7 +289,22 @@ async function initCourseButtons() {
     });
 }
 
-initCourseButtons().catch(
-    error => console.error('Courses:', error)
-);
+
+initCourseButtons()
+
+    .then(async () => {
+
+        const { initHomeLanguage } =
+            await import('./language.js');
+
+        const { courses } =
+            await import('./courses.js');
+
+        initHomeLanguage(courses);
+    })
+
+    .catch(error => {
+
+        console.error('Courses / Language:', error);
+    });
 
