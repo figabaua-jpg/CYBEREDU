@@ -3,35 +3,35 @@ const profile = document.getElementById('profile');
 
 // Создание элементов интерфейса
 
-function makeElement(tag, text, className = '') {
-    const element = document.createElement(tag);
-    element.textContent = text;
+function element(tag, text, className = '') {
+    const node = document.createElement(tag);
+    node.textContent = text;
+    node.className = className;
 
-    if (className) element.className = className;
-
-    return element;
+    return node;
 }
 
-function makeLink(text, href, className) {
-    const link = makeElement('a', text, className);
-    link.href = href;
+function link(text, href, className) {
+    const node = element('a', text, className);
+    node.href = href;
 
-    return link;
+    return node;
 }
 
 // Отображение личного кабинета
 
 function renderProfile(title, description) {
     profile.replaceChildren(
-        makeElement('p', 'Личный кабинет', 'eyebrow'),
-        makeElement('h2', title),
-        makeElement('p', description)
+        element('p', 'Личный кабинет', 'eyebrow'),
+        element('h2', title),
+        element('p', description)
     );
 }
 
-// Подключение авторизации
+// Инициализация личного кабинета
 
 async function initProfile() {
+
     if (!profile) return;
 
     renderProfile(
@@ -40,26 +40,30 @@ async function initProfile() {
     );
 
     try {
+
         const { auth } = await import('./firebase.js');
 
         const { onAuthStateChanged, signOut } = await import(
             'https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js'
         );
 
-        // Проверяем состояние аккаунта
+        let version = 0;
 
-        onAuthStateChanged(auth, user => {
+        onAuthStateChanged(auth, async user => {
 
-            // Пользователь не авторизован
+            const current = ++version;
+
+            // Пользователь не вошёл в аккаунт
 
             if (!user) {
+
                 renderProfile(
                     'Мой профиль',
-                    'Войди или создай аккаунт, чтобы пользоваться личным кабинетом.'
+                    'Войди или создай аккаунт.'
                 );
 
                 profile.append(
-                    makeLink(
+                    link(
                         'Войти / Регистрация',
                         'auth.html',
                         'button primary'
@@ -69,82 +73,45 @@ async function initProfile() {
                 return;
             }
 
-            // Пользователь подтвердил почту
+            // Информация о пользователе
 
             if (user.emailVerified) {
-                const name = user.displayName || 'пользователь';
 
                 renderProfile(
-                    `Добро пожаловать, ${name}!`,
+                    `Добро пожаловать, ${user.displayName || 'пользователь'}!`,
                     'Электронная почта: ' +
                     (user.email || 'Не указана')
                 );
 
                 profile.append(
-                    makeElement(
+                    element(
                         'p',
                         '✓ Электронная почта подтверждена.',
                         'eyebrow'
                     )
                 );
 
-                // Карточки будущей статистики
-
-                const grid = makeElement(
-                    'div',
-                    '',
-                    'course-grid'
-                );
-
-                for (const [title, description] of [
-                    [
-                        'Пройденные курсы',
-                        'Статистика пока не подключена.'
-                    ],
-                    [
-                        'Набранные баллы',
-                        'Результаты пока не подключены.'
-                    ],
-                    [
-                        'Достижения',
-                        'Система достижений в разработке.'
-                    ]
-                ]) {
-                    const card = makeElement(
-                        'article',
-                        '',
-                        'course-card'
-                    );
-
-                    card.append(
-                        makeElement('h3', title),
-                        makeElement('p', description)
-                    );
-
-                    grid.append(card);
-                }
-
-                grid.style.marginBottom = '24px';
-
-                profile.append(
-                    grid,
-                    makeLink(
-                        'Перейти к курсам',
-                        '#courses',
-                        'button primary'
-                    )
-                );
-
             } else {
+
                 renderProfile(
                     'Подтверди электронную почту',
-                    'Выйди из аккаунта, подтверди почту по ссылке в письме и войди снова.'
+                    'Подтверди почту и войди снова.'
                 );
             }
 
-            // Кнопка выхода из аккаунта
+            // Контейнер статистики
 
-            const logout = makeElement(
+            const grid = element('div', '', 'course-grid');
+
+            grid.style.marginBottom = '24px';
+
+            const status = element('p', '');
+
+            status.setAttribute('role', 'status');
+
+            // Выход из аккаунта
+
+            const logout = element(
                 'button',
                 'Выйти из аккаунта',
                 'button secondary'
@@ -152,16 +119,15 @@ async function initProfile() {
 
             logout.type = 'button';
 
-            const status = makeElement('p', '');
-            status.setAttribute('role', 'status');
-
             logout.addEventListener('click', async () => {
+
                 logout.disabled = true;
 
                 try {
                     await signOut(auth);
 
-                } catch (error) {
+                } catch {
+
                     status.textContent =
                         'Не удалось выйти. Попробуй ещё раз.';
 
@@ -169,22 +135,104 @@ async function initProfile() {
                 }
             });
 
+            if (user.emailVerified) {
+
+                profile.append(
+                    grid,
+                    link(
+                        'Перейти к курсам',
+                        '#courses',
+                        'button primary'
+                    )
+                );
+            }
+
             profile.append(logout, status);
+
+            if (!user.emailVerified) return;
+
+            // Загрузка данных из Firestore
+
+            status.textContent =
+                'Загружаем прогресс из базы данных...';
+
+            try {
+
+                const {
+                    loadProgress,
+                    calculateStats
+                } = await import('./progress.js');
+
+                const data = await loadProgress(user);
+
+                if (current !== version) return;
+
+                const stats = calculateStats(data);
+
+                // Карточки статистики
+
+                for (const [title, value] of [
+
+                    [
+                        'Пройденные курсы',
+                        `${stats.completed} / 6`
+                    ],
+
+                    [
+                        'Набранные баллы',
+                        `${stats.points} / 600`
+                    ],
+
+                    [
+                        'Общий прогресс',
+                        `${stats.percent}%`
+                    ]
+
+                ]) {
+
+                    const card = element(
+                        'article',
+                        '',
+                        'course-card'
+                    );
+
+                    card.append(
+                        element('h3', title),
+                        element('h2', value)
+                    );
+
+                    grid.append(card);
+                }
+
+                status.textContent =
+                    '✓ Прогресс загружен из облака.';
+
+            } catch (error) {
+
+                if (current !== version) return;
+
+                status.textContent =
+                    'Не удалось загрузить прогресс. Обнови страницу.';
+
+                console.error(
+                    'Firestore:',
+                    error.code || error.name
+                );
+            }
         });
 
     } catch (error) {
+
         renderProfile(
             'Мой профиль',
             'Не удалось подключить авторизацию. Обнови страницу.'
         );
 
         console.error(
-            'Profile initialization:',
+            'Profile:',
             error.code || error.name
         );
     }
 }
-
-// Запуск личного кабинета
 
 initProfile();
