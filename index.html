@@ -1,0 +1,226 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="CYBEREDU — обучение цифровой безопасности.">
+
+    <title>CYBEREDU — Кибербезопасность</title>
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <script src="js/app.js" defer></script>
+</head>
+
+<body>
+
+    <!-- Навигация -->
+    <header class="header">
+        <div class="container header-inner">
+
+            <a class="logo" href="#home">CYBER<span>EDU</span></a>
+
+            <nav class="navigation" aria-label="Основная навигация">
+                <a href="#home">Главная</a>
+                <a href="#courses">Курсы</a>
+                <a href="#assistant">Cyber AI</a>
+                <a href="#detective">Cyber Detective</a>
+                <a href="#profile">Мой профиль</a>
+            </nav>
+
+            <div class="language-switch" aria-label="Язык сайта" role="group">
+                <button type="button" aria-pressed="true">RU</button>
+                <button type="button" disabled title="Перевод в разработке">KZ</button>
+            </div>
+
+        </div>
+    </header>
+
+    <main id="home">
+
+        <!-- Приветственный экран -->
+        <section class="hero container">
+
+            <div class="hero-content">
+                <p class="eyebrow">Образовательная платформа</p>
+
+                <h1>
+                    Твоя цифровая безопасность
+                    <span>начинается здесь</span>
+                </h1>
+
+                <p>
+                    Научись распознавать интернет-мошенников,
+                    защищать свои данные и уверенно
+                    пользоваться цифровыми технологиями.
+                </p>
+
+                <a class="button primary" href="#courses">
+                    Начать обучение
+                </a>
+
+                <a class="button secondary" href="#assistant">
+                    Cyber AI
+                </a>
+            </div>
+
+            <div class="hero-visual" aria-hidden="true">
+                <svg viewBox="0 0 240 240" width="240" height="240" fill="none">
+                    <circle cx="120" cy="120" r="108"
+                        stroke="currentColor" opacity=".2"/>
+
+                    <circle cx="120" cy="120" r="88"
+                        stroke="currentColor" opacity=".3"
+                        stroke-dasharray="4 8"/>
+
+                    <path d="M120 36 187 62V116C187 158 160 185 120 204C80 185 53 158 53 116V62Z"
+                        stroke="currentColor" stroke-width="3"/>
+
+                    <path d="M93 120 112 139 151 99"
+                        stroke="currentColor"
+                        stroke-width="6"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"/>
+                </svg>
+            </div>
+
+        </section>
+
+        <!-- Статистика -->
+        <section class="stats container" aria-label="Программа обучения">
+
+            <div>
+                <strong>6</strong>
+                <p>Направлений</p>
+            </div>
+
+            <div>
+                <strong>60</strong>
+                <p>Вопросов в программе</p>
+            </div>
+
+            <div>
+                <strong>2</strong>
+                <p>Запланированных языка</p>
+            </div>
+
+        </section>
+
+        <!-- Каталог курсов -->
+        <section class="section container" id="courses">
+
+            <p class="eyebrow">Обучение</p>
+
+            <h2>Выбери свой курс</h2>
+
+            <p>Шесть направлений цифровой безопасности. Тесты в разработке.</p>
+
+            <div class="course-grid">
+
+                <article class="course-card">
+                    <span aria-hidden="true">🛡️</span>
+                    <h3>Основы кибербезопасности</h3>
+                    <p>Главные правила цифровой защиты.</p>
+                    <small>Начальный · 10 вопросов</small>
+                </article>
+
+                <article class="course-card">
+                    <span aria-hidden="true">🎣</span>
+                    <h3>Фишинг и социальная инженерия</h3>
+                    <p>Распознавай обман и подозрительные сообщения.</p>
+                    <small>Начальный · 10 вопросов</small>
+                </article>
+
+                <article class="course-card">
+                    <span aria-hidden="true">🔑</span>
+                    <h3>Пароли и двухфакторная аутентификация</h3>
+                    <p>Защищай свои аккаунты.</p>
+                    <small>Начальный · 10 вопросов</small>
+                </article>
+
+                <article class="course-card">
+                    <span aria-hidden="true">🔒</span>
+                    <h3>Защита персональных данных</h3>
+                    <p>Управляй своей приватностью.</p>
+                    <small>Начальный · 10 вопросов</small>
+                </article>
+
+                <article class="course-card">
+                    <span aria-hidden="true">🌐</span>
+                    <h3>Безопасность в интернете</h3>
+                    <p>Пользуйся сетью безопасно.</p>
+                    <small>Начальный · 10 вопросов</small>
+                </article>
+
+                <article class="course-card">
+                    <span aria-hidden="true">💻</span>
+                    <h3>Вирусы и вредоносные программы</h3>
+                    <p>Распознавай угрозы для устройств.</p>
+                    <small>Начальный · 10 вопросов</small>
+                </article>
+
+            </div>
+
+        </section>
+
+        <!-- Интеллектуальный помощник -->
+        <section class="section container" id="assistant">
+
+            <p class="eyebrow">Интеллектуальный помощник</p>
+            <h2>Cyber AI</h2>
+
+            <p>
+                Локальный помощник с базой знаний
+                по кибербезопасности. В разработке.
+            </p>
+
+        </section>
+
+        <!-- Мини-игра -->
+        <section class="section container" id="detective">
+
+            <p class="eyebrow">Мини-игра</p>
+            <h2>Cyber Detective</h2>
+
+            <p>
+                Научись распознавать мошеннические
+                сообщения. В разработке.
+            </p>
+
+        </section>
+
+        <!-- Личный кабинет -->
+        <section class="section container" id="profile">
+
+            <p class="eyebrow">Твои результаты</p>
+            <h2>Мой профиль</h2>
+
+            <p>
+                Прогресс, результаты тестов
+                и достижения. В разработке.
+            </p>
+
+        </section>
+
+    </main>
+
+    <!-- Нижняя часть сайта -->
+    <footer class="footer">
+
+        <div class="container">
+
+            <a class="logo" href="#home">CYBER<span>EDU</span></a>
+
+            <p>Университетский образовательный проект · 2026</p>
+
+            <a href="https://github.com/figabaua-jpg/CYBEREDU">
+                Исходный код на GitHub
+            </a>
+
+        </div>
+
+    </footer>
+
+</body>
+</html>
