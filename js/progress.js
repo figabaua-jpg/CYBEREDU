@@ -1,5 +1,5 @@
 
-import { app } from './firebase.js';
+import { app, auth } from './firebase.js';
 
 import {
     getFirestore,
@@ -8,67 +8,161 @@ import {
     serverTimestamp
 } from 'https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js';
 
-// Подключение базы данных
-
 const db = getFirestore(app);
 
-// Загрузка или создание документа пользователя
+const courseIds = [
+    'basics',
+    'phishing',
+    'passwords',
+    'privacy',
+    'internet',
+    'malware'
+];
 
-export async function loadProgress(user) {
+// Начальный прогресс
 
-    if (!user || !user.emailVerified) {
+function initialData() {
+    return {
+        courseResults: {},
+        detectiveBestScore: 0,
+        detectivePlayed: false
+    };
+}
+
+// Получение документа пользователя
+
+function userRef(user) {
+
+    if (
+        !user?.emailVerified ||
+        auth.currentUser?.uid !== user.uid
+    ) {
         throw new Error('Account not verified');
     }
 
-    const ref = doc(db, 'users', user.uid);
+    return doc(db, 'users', user.uid);
+}
 
-    return runTransaction(db, async transaction => {
+// Загрузка прогресса
 
-        const snapshot = await transaction.get(ref);
+export async function loadProgress(user) {
 
-        // Если документ уже существует
+    const ref = userRef(user);
+
+    return runTransaction(db, async tx => {
+
+        const snapshot = await tx.get(ref);
 
         if (snapshot.exists()) {
             return snapshot.data();
         }
 
-        // Начальные данные нового пользователя
+        const data = initialData();
 
-        const initial = {
-            courseResults: {},
-            detectiveBestScore: 0,
-            detectivePlayed: false
-        };
-
-        transaction.set(ref, {
-            ...initial,
+        tx.set(ref, {
+            ...data,
             createdAt: serverTimestamp()
         });
 
-        return initial;
+        return data;
     });
 }
 
-// Подсчёт статистики обучения
+// Проверка результата
+
+function validScore(score) {
+
+    return Number.isInteger(score) &&
+        score >= 0 &&
+        score <= 10;
+}
+
+// Сохранение результата курса
+
+export async function saveCourseResult(
+    user,
+    courseId,
+    score
+) {
+
+    if (
+        !courseIds.includes(courseId) ||
+        !validScore(score)
+    ) {
+        throw new Error('Invalid result');
+    }
+
+    const ref = userRef(user);
+
+    return runTransaction(db, async tx => {
+
+        const snapshot = await tx.get(ref);
+
+        userRef(user);
+
+        const data = snapshot.exists()
+            ? snapshot.data()
+            : initialData();
+
+        const old =
+            data.courseResults?.[courseId]?.bestScore;
+
+        const bestScore = Math.max(
+            validScore(old) ? old : 0,
+            score
+        );
+
+        const result = {
+            bestScore,
+            lastScore: score,
+            updatedAt: serverTimestamp()
+        };
+
+        const patch = {
+            courseResults: {
+                [courseId]: result
+            }
+        };
+
+        if (snapshot.exists()) {
+
+            tx.set(ref, patch, {
+                merge: true
+            });
+
+        } else {
+
+            tx.set(ref, {
+                ...data,
+                ...patch,
+                createdAt: serverTimestamp()
+            });
+        }
+
+        return bestScore;
+    });
+}
+
+// Подсчёт общей статистики
 
 export function calculateStats(data) {
 
-    const results = Object.values(data.courseResults || {})
-        .map(result => result?.bestScore)
-        .filter(score =>
-            Number.isInteger(score) &&
-            score >= 0 &&
-            score <= 10
-        )
-        .slice(0, 6);
+    const scores = courseIds
+        .map(id => data.courseResults?.[id]?.bestScore)
+        .filter(validScore);
 
-    const completed = results.filter(score => score >= 7).length;
+    const completed =
+        scores.filter(score => score >= 7).length;
 
     return {
+
         completed,
-        points: results.reduce(
-            (sum, score) => sum + score * 10, 0
+
+        points: scores.reduce(
+            (sum, score) => sum + score * 10,
+            0
         ),
+
         percent: Math.round(completed / 6 * 100)
     };
 }
