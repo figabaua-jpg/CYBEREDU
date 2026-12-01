@@ -236,3 +236,60 @@ async function initProfile() {
 }
 
 initProfile();
+
+
+// Подключение образовательных курсов
+
+async function initCourseButtons() {
+
+    const { courses } = await import('./courses.js');
+
+    const ids = [
+        'basics',
+        'phishing',
+        'passwords',
+        'privacy',
+        'internet',
+        'malware'
+    ];
+
+    document.querySelectorAll(
+        '#courses .course-card'
+    ).forEach((card, i) => {
+
+        if (card.querySelector('[data-course-action]')) {
+            return;
+        }
+
+        const course = courses.find(
+            item => item.id === ids[i]
+        );
+
+        const action = document.createElement(
+            course ? 'a' : 'p'
+        );
+
+        action.dataset.courseAction = ids[i] || '';
+
+        action.textContent = course
+            ? 'Начать обучение'
+            : 'Скоро будет доступен';
+
+        action.style.marginTop = '16px';
+
+        if (course) {
+
+            action.href =
+                `quiz.html?course=${encodeURIComponent(course.id)}`;
+
+            action.className = 'button primary';
+        }
+
+        card.append(action);
+    });
+}
+
+initCourseButtons().catch(
+    error => console.error('Courses:', error)
+);
+

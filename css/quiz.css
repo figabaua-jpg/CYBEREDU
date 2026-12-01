@@ -1,0 +1,214 @@
+
+/* CYBEREDU — Quiz interface */
+
+.quiz-page {
+    min-height: 100vh;
+    background:
+        radial-gradient(
+            circle at top,
+            rgba(45, 212, 191, 0.07),
+            transparent 45%
+        ),
+        var(--bg);
+}
+
+.quiz-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    padding: 22px 6%;
+    border-bottom: 1px solid var(--border);
+}
+
+.quiz-header > a:last-child {
+    color: var(--muted);
+    font-size: 14px;
+}
+
+.quiz-header > a:last-child:hover {
+    color: var(--accent);
+}
+
+.quiz-container {
+    width: min(780px, 92%);
+    margin: 60px auto;
+}
+
+.quiz-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 24px;
+    padding: 40px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.25);
+    animation: fade-in 0.4s ease-out;
+}
+
+.quiz-card h1 {
+    font-size: clamp(25px, 4vw, 36px);
+    line-height: 1.3;
+    margin-bottom: 20px;
+}
+
+.quiz-card h2 {
+    font-size: clamp(22px, 3vw, 28px);
+    line-height: 1.4;
+    margin-bottom: 25px;
+}
+
+.quiz-card > p {
+    color: var(--muted);
+    margin-bottom: 18px;
+}
+
+.quiz-card > .eyebrow {
+    color: var(--accent);
+}
+
+/* Progress bar */
+
+.quiz-progress {
+    display: block;
+    width: 100%;
+    height: 8px;
+    margin-bottom: 30px;
+    border: none;
+    border-radius: 10px;
+    overflow: hidden;
+    background: var(--border);
+    accent-color: var(--accent);
+}
+
+.quiz-progress::-webkit-progress-bar {
+    background: var(--border);
+}
+
+.quiz-progress::-webkit-progress-value {
+    background: var(--accent);
+}
+
+.quiz-progress::-moz-progress-bar {
+    background: var(--accent);
+}
+
+/* Answer options */
+
+.quiz-options {
+    display: grid;
+    gap: 12px;
+    margin-bottom: 24px;
+}
+
+.quiz-option {
+    width: 100%;
+    padding: 18px 20px;
+    background: var(--bg);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    text-align: left;
+    font-size: 15px;
+    line-height: 1.6;
+    transition: background 0.2s, border-color 0.2s;
+}
+
+.quiz-option:not(:disabled):hover {
+    border-color: var(--accent);
+    background: var(--surface-light);
+}
+
+.quiz-option:disabled {
+    cursor: default;
+    opacity: 1;
+}
+
+.quiz-option.correct {
+    background: rgba(34, 197, 94, 0.10);
+    border-color: #22c55e;
+    color: #86efac;
+}
+
+.quiz-option.wrong {
+    background: rgba(239, 68, 68, 0.10);
+    border-color: #ef4444;
+    color: #fca5a5;
+}
+
+/* Feedback */
+
+.quiz-feedback:not(:empty) {
+    padding: 18px;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background: var(--bg);
+    font-size: 14px;
+}
+
+.quiz-feedback.correct {
+    background: rgba(34, 197, 94, 0.08);
+    border-color: #22c55e;
+    color: #86efac;
+}
+
+.quiz-feedback.wrong {
+    background: rgba(239, 68, 68, 0.08);
+    border-color: #ef4444;
+    color: #fca5a5;
+}
+
+/* Final result */
+
+.quiz-card > .quiz-score {
+    font-size: 38px;
+    font-weight: 800;
+    color: var(--accent);
+}
+
+.quiz-card button:disabled {
+    cursor: not-allowed;
+}
+
+.quiz-card [hidden] {
+    display: none !important;
+}
+
+.quiz-footer {
+    text-align: center;
+    font-size: 13px;
+    color: var(--muted);
+    margin-top: 25px;
+}
+
+/* Mobile adaptation */
+
+@media (max-width: 600px) {
+
+    .quiz-header {
+        padding: 16px 4%;
+    }
+
+    .quiz-header .logo {
+        font-size: 21px;
+    }
+
+    .quiz-container {
+        margin: 25px auto;
+    }
+
+    .quiz-card {
+        padding: 24px 18px;
+        border-radius: 18px;
+    }
+
+    .quiz-option {
+        padding: 15px;
+        font-size: 14px;
+    }
+
+    .quiz-card .button {
+        width: 100%;
+        margin-right: 0;
+    }
+
+}
