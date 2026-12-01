@@ -1,0 +1,176 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Вход и регистрация — CYBEREDU</title>
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/auth.css">
+
+    <script type="module" src="js/auth.js"></script>
+</head>
+
+<body class="auth-page">
+
+    <main class="auth-container">
+
+        <div class="auth-card">
+
+            <a class="logo" href="index.html">
+                CYBER<span>EDU</span>
+            </a>
+
+            <div class="auth-tabs">
+                <button id="login-tab" type="button" disabled>
+                    Вход
+                </button>
+
+                <button id="register-tab" type="button" disabled>
+                    Регистрация
+                </button>
+            </div>
+
+            <!-- Форма входа -->
+
+            <form id="login-form" method="post">
+
+                <h1>С возвращением!</h1>
+
+                <p>Войди в свой аккаунт CYBEREDU.</p>
+
+                <fieldset disabled>
+
+                    <label for="login-email">
+                        Электронная почта
+                    </label>
+
+                    <input
+                        type="email"
+                        id="login-email"
+                        placeholder="example@mail.com"
+                        autocomplete="email"
+                        required
+                    >
+
+                    <label for="login-password">
+                        Пароль
+                    </label>
+
+                    <input
+                        type="password"
+                        id="login-password"
+                        placeholder="Введите пароль"
+                        autocomplete="current-password"
+                        required
+                    >
+
+                    <button class="auth-button" type="submit">
+                        Войти
+                    </button>
+
+                    <button
+                        class="text-button"
+                        id="forgot-password"
+                        type="button"
+                    >
+                        Забыли пароль?
+                    </button>
+
+                </fieldset>
+
+            </form>
+
+            <!-- Форма регистрации -->
+
+            <form id="register-form" method="post" hidden>
+
+                <h1>Создай аккаунт</h1>
+
+                <p>Начни свой путь к цифровой безопасности.</p>
+
+                <fieldset disabled>
+
+                    <label for="register-name">
+                        Имя пользователя
+                    </label>
+
+                    <input
+                        type="text"
+                        id="register-name"
+                        placeholder="Введите ваше имя"
+                        autocomplete="nickname"
+                        maxlength="50"
+                        required
+                    >
+
+                    <label for="register-email">
+                        Электронная почта
+                    </label>
+
+                    <input
+                        type="email"
+                        id="register-email"
+                        placeholder="example@mail.com"
+                        autocomplete="email"
+                        required
+                    >
+
+                    <label for="register-password">
+                        Пароль
+                    </label>
+
+                    <input
+                        type="password"
+                        id="register-password"
+                        placeholder="Минимум 8 символов"
+                        autocomplete="new-password"
+                        minlength="8"
+                        required
+                    >
+
+                    <label for="confirm-password">
+                        Повторите пароль
+                    </label>
+
+                    <input
+                        type="password"
+                        id="confirm-password"
+                        placeholder="Повторите пароль"
+                        autocomplete="new-password"
+                        minlength="8"
+                        required
+                    >
+
+                    <button class="auth-button" type="submit">
+                        Создать аккаунт
+                    </button>
+
+                </fieldset>
+
+            </form>
+
+            <!-- Уведомления -->
+
+            <p id="auth-message" role="status" aria-live="polite"></p>
+
+            <noscript>
+                Для регистрации необходимо включить JavaScript.
+            </noscript>
+
+            <a class="back-link" href="index.html">
+                ← Вернуться на главную
+            </a>
+
+        </div>
+
+        <footer class="auth-footer">
+            CYBEREDU © 2026
+        </footer>
+
+    </main>
+
+</body>
+</html>
