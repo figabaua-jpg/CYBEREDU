@@ -1,0 +1,175 @@
+
+/* CYBEREDU — Cyber Detective */
+
+.detective-card {
+    max-width: 850px;
+    margin: 24px auto 0;
+    padding: 32px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 22px;
+    text-align: center;
+}
+
+.detective-icon {
+    font-size: 48px;
+    margin-bottom: 15px;
+}
+
+.detective-card h3 {
+    font-size: 23px;
+    margin-bottom: 16px;
+}
+
+.detective-card p {
+    color: var(--muted);
+    line-height: 1.7;
+    margin-bottom: 18px;
+}
+
+.detective-top {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--accent);
+    margin-bottom: 15px;
+}
+
+.detective-progress {
+    display: block;
+    width: 100%;
+    height: 8px;
+    border: none;
+    border-radius: 20px;
+    overflow: hidden;
+    background: var(--border);
+    accent-color: var(--accent);
+    margin-bottom: 25px;
+}
+
+.detective-progress::-webkit-progress-bar {
+    background: var(--border);
+}
+
+.detective-progress::-webkit-progress-value {
+    background: var(--accent);
+}
+
+.detective-progress::-moz-progress-bar {
+    background: var(--accent);
+}
+
+.detective-case {
+    padding: 28px;
+    background: var(--bg);
+    border: 1px dashed var(--border);
+    border-radius: 15px;
+    margin-bottom: 24px;
+}
+
+.detective-case p {
+    color: var(--text);
+    margin-bottom: 0;
+}
+
+.detective-actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+    margin: 20px 0;
+}
+
+.detective-actions button {
+    padding: 18px;
+    border-radius: 12px;
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.detective-safe {
+    border: 1px solid #22c55e;
+    background: rgba(34, 197, 94, 0.1);
+    color: #86efac;
+}
+
+.detective-danger {
+    border: 1px solid #ef4444;
+    background: rgba(239, 68, 68, 0.1);
+    color: #fca5a5;
+}
+
+.detective-actions button:not(:disabled):hover {
+    transform: translateY(-3px);
+    filter: brightness(1.3);
+}
+
+.detective-actions button:disabled {
+    cursor: default;
+    opacity: 0.65;
+}
+
+.detective-feedback {
+    padding: 20px;
+    text-align: left;
+    border-radius: 12px;
+    margin-bottom: 20px;
+}
+
+.detective-feedback.correct {
+    background: rgba(34, 197, 94, 0.08);
+    border: 1px solid #22c55e;
+    color: #86efac;
+}
+
+.detective-feedback.wrong {
+    background: rgba(239, 68, 68, 0.08);
+    border: 1px solid #ef4444;
+    color: #fca5a5;
+}
+
+.detective-feedback p {
+    color: inherit;
+    margin: 10px 0 0;
+    font-size: 14px;
+}
+
+.detective-score {
+    font-size: clamp(38px, 7vw, 65px);
+    font-weight: 800;
+    color: var(--accent);
+    margin: 20px 0;
+}
+
+.detective-card .button {
+    margin: 5px;
+}
+
+@media (max-width: 600px) {
+
+    .detective-card {
+        padding: 20px 15px;
+        border-radius: 16px;
+    }
+
+    .detective-case {
+        padding: 18px;
+    }
+
+    .detective-card h3 {
+        font-size: 20px;
+    }
+
+    .detective-actions {
+        gap: 8px;
+    }
+
+    .detective-actions button {
+        font-size: 14px;
+        padding: 14px 8px;
+    }
+
+}

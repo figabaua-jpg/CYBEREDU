@@ -552,7 +552,25 @@ try {
 
     // Запуск личного кабинета
 
-    await initProfile(language);
+    
+// Подключение Cyber Detective
+
+try {
+
+    const { initDetective } =
+        await import('./detective.js');
+
+    initDetective(language);
+
+} catch (error) {
+
+    console.error('Cyber Detective:', error);
+}
+
+// Запуск личного кабинета
+
+await initProfile(language);
+
 }
 
 

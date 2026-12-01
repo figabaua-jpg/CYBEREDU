@@ -166,3 +166,65 @@ export function calculateStats(data) {
         percent: Math.round(completed / 6 * 100)
     };
 }
+
+
+
+// Сохранение результата Cyber Detective
+
+export async function saveDetectiveResult(user, score) {
+
+    if (!validScore(score)) {
+
+        throw new Error('Invalid detective score');
+    }
+
+    const ref = userRef(user);
+
+    return runTransaction(db, async tx => {
+
+        const snapshot = await tx.get(ref);
+
+        userRef(user);
+
+        const data = snapshot.exists()
+            ? snapshot.data()
+            : initialData();
+
+        const old = data.detectiveBestScore;
+
+        const bestScore = Math.max(
+
+            validScore(old) ? old : 0,
+
+            score
+        );
+
+        const patch = {
+
+            detectiveBestScore: bestScore,
+
+            detectivePlayed: true,
+
+            detectiveUpdatedAt: serverTimestamp()
+        };
+
+        if (snapshot.exists()) {
+
+            tx.set(ref, patch, {
+                merge: true
+            });
+
+        } else {
+
+            tx.set(ref, {
+
+                ...data,
+                ...patch,
+
+                createdAt: serverTimestamp()
+            });
+        }
+
+        return bestScore;
+    });
+}
